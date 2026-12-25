@@ -36,7 +36,7 @@ export const VendorRegistrationModal: React.FC<VendorRegistrationModalProps> = (
   // 3. Services Offered (multi-select chips)
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [city, setCity] = useState('Delhi NCR');
+  const [city, setCity] = useState('Lucknow');
   const [avatarPreview, setAvatarPreview] = useState<string>('');
   const [selectedServices, setSelectedServices] = useState<string[]>([
     'मिस्त्री (Mason / Brickwork & Foundation)',

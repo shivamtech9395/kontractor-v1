@@ -35,14 +35,24 @@ export type ActiveView =
   | { type: 'vendor'; vendor: Vendor }
   | { type: 'all-categories' };
 
+// Secret Admin Route Path
+const SECRET_ADMIN_PATH = 'adin_secrect_addresss';
+
+const isSecretAdminUrl = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  const pathname = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const hash = window.location.hash.replace(/^#\/?|\/+$/g, '').toLowerCase();
+  return pathname === SECRET_ADMIN_PATH || hash === SECRET_ADMIN_PATH;
+};
+
 export const App: React.FC = () => {
   // Global Language State ('en' | 'hi' | 'hinglish')
   const [language, setLanguage] = useState<Language>(() => {
     return (localStorage.getItem('skylinex_lang') as Language) || 'en';
   });
 
-  // Filter States
-  const [selectedCity, setSelectedCity] = useState<string>('All Cities');
+  // Filter States (Currently operating in Lucknow)
+  const [selectedCity, setSelectedCity] = useState<string>('Lucknow');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('all');
 
@@ -55,15 +65,15 @@ export const App: React.FC = () => {
   const [activeView, setActiveView] = useState<ActiveView>({ type: 'home' });
 
   // Modal Visibility States
-  const [showWelcomeSplash, setShowWelcomeSplash] = useState<boolean>(true);
+  const [showWelcomeSplash, setShowWelcomeSplash] = useState<boolean>(() => !isSecretAdminUrl());
   const [isMascotOpen, setIsMascotOpen] = useState<boolean>(() => {
-    return !localStorage.getItem('skylinex_onboarding_completed');
+    return !isSecretAdminUrl() && !localStorage.getItem('skylinex_onboarding_completed');
   });
   const [is3DStudioOpen, setIs3DStudioOpen] = useState<boolean>(false);
   const [isAIPlannerOpen, setIsAIPlannerOpen] = useState<boolean>(false);
   const [isVendorRegisterOpen, setIsVendorRegisterOpen] = useState<boolean>(false);
   const [isVendorPortalOpen, setIsVendorPortalOpen] = useState<boolean>(false);
-  const [isAdminOpen, setIsAdminOpen] = useState<boolean>(false);
+  const [isAdminOpen, setIsAdminOpen] = useState<boolean>(() => isSecretAdminUrl());
   const [selectedVendorForModal, setSelectedVendorForModal] = useState<Vendor | null>(null);
 
   // Live Toast State
@@ -79,9 +89,16 @@ export const App: React.FC = () => {
     localStorage.setItem('skylinex_lang', lang);
   };
 
-  // Sync route with URL hash & browser back/forward buttons
+  // Sync route with URL pathname, hash & browser back/forward buttons
   useEffect(() => {
-    const handleHash = () => {
+    const handleRoute = () => {
+      if (isSecretAdminUrl()) {
+        setShowWelcomeSplash(false);
+        setIsMascotOpen(false);
+        setIsAdminOpen(true);
+        return;
+      }
+
       const hash = window.location.hash.replace(/^#\/?/, '');
       if (!hash) {
         setActiveView({ type: 'home' });
@@ -90,17 +107,6 @@ export const App: React.FC = () => {
 
       if (hash === 'categories') {
         setActiveView({ type: 'all-categories' });
-        return;
-      }
-
-      if (
-        hash === 'secure-console' ||
-        hash === 'portal/ops-control' ||
-        hash === 'admin-gateway' ||
-        hash === 'ops-admin' ||
-        hash === 'admin'
-      ) {
-        setIsAdminOpen(true);
         return;
       }
 
@@ -136,9 +142,13 @@ export const App: React.FC = () => {
       setActiveView({ type: 'home' });
     };
 
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
+    handleRoute();
+    window.addEventListener('hashchange', handleRoute);
+    window.addEventListener('popstate', handleRoute);
+    return () => {
+      window.removeEventListener('hashchange', handleRoute);
+      window.removeEventListener('popstate', handleRoute);
+    };
   }, [categories, vendors]);
 
   // Secret Admin Shortcut: Ctrl + Shift + A to open Admin Console
@@ -577,9 +587,9 @@ export const App: React.FC = () => {
             onRequestQuoteForCategory={(categoryName) => {
               handleSubmitQuote({
                 customerName: 'Direct Marketplace Client',
-                customerPhone: '+91 98112 00000',
-                customerEmail: 'client@skylinex.com',
-                city: selectedCity === 'All Cities' ? 'Delhi NCR' : selectedCity,
+                customerPhone: '+91 93072 75080',
+                customerEmail: 'himanhsu.aim33@gmail.com',
+                city: selectedCity || 'Lucknow',
                 serviceRequired: categoryName,
                 budget: '₹50 Lakhs - ₹1 Cr',
                 message: `Requested quotes for ${categoryName}`,
@@ -628,9 +638,9 @@ export const App: React.FC = () => {
           onRequestQuote={(name) => {
             handleSubmitQuote({
               customerName: 'Category Direct Client',
-              customerPhone: '+91 98112 00000',
-              customerEmail: 'client@kontractor.com',
-              city: selectedCity === 'All Cities' ? 'Delhi NCR' : selectedCity,
+              customerPhone: '+91 93072 75080',
+              customerEmail: 'himanhsu.aim33@gmail.com',
+              city: selectedCity || 'Lucknow',
               serviceRequired: name,
               budget: '₹25 Lakhs - ₹75 Lakhs',
               message: `Requested quotes for ${name}`,
@@ -657,9 +667,9 @@ export const App: React.FC = () => {
           onRequestQuote={(name, calculatedBudget) => {
             handleSubmitQuote({
               customerName: 'Service Direct Client',
-              customerPhone: '+91 98112 00000',
-              customerEmail: 'client@kontractor.com',
-              city: selectedCity === 'All Cities' ? 'Delhi NCR' : selectedCity,
+              customerPhone: '+91 93072 75080',
+              customerEmail: 'himanhsu.aim33@gmail.com',
+              city: selectedCity || 'Lucknow',
               serviceRequired: name,
               budget: calculatedBudget || '₹10 Lakhs - ₹30 Lakhs',
               message: `Requested turnkey quotation for ${name}`,
@@ -699,7 +709,6 @@ export const App: React.FC = () => {
         language={language}
         onOpen3DStudio={() => setIs3DStudioOpen(true)}
         onOpenAIPlanner={() => setIsAIPlannerOpen(true)}
-        onOpenAdmin={() => setIsAdminOpen(true)}
         onOpenVendorPortal={() => setIsVendorPortalOpen(true)}
         onOpenVendorRegister={() => setIsVendorRegisterOpen(true)}
       />
@@ -737,9 +746,9 @@ export const App: React.FC = () => {
         onRequestQuoteWithStyle={(styleName, floorsCount) => {
           handleSubmitQuote({
             customerName: '3D Studio Architect Client',
-            customerPhone: '+91 98200 11223',
-            customerEmail: 'client@kontractor.com',
-            city: selectedCity === 'All Cities' ? 'Mumbai' : selectedCity,
+            customerPhone: '+91 93072 75080',
+            customerEmail: 'himanhsu.aim33@gmail.com',
+            city: selectedCity || 'Lucknow',
             serviceRequired: `3D Blueprint Construction: ${styleName} (${floorsCount} Floors)`,
             budget: '₹1.5 Cr - ₹2.5 Cr',
             message: `Interested in constructing a ${floorsCount}-floor residence in ${styleName} architectural style.`,
@@ -757,9 +766,9 @@ export const App: React.FC = () => {
         onRequestQuoteWithPlan={(plan: AIPlanResult) => {
           handleSubmitQuote({
             customerName: 'AI House Plan Client',
-            customerPhone: '+91 99890 55443',
-            customerEmail: 'client@kontractor.com',
-            city: selectedCity === 'All Cities' ? 'Delhi NCR' : selectedCity,
+            customerPhone: '+91 93072 75080',
+            customerEmail: 'himanhsu.aim33@gmail.com',
+            city: selectedCity || 'Lucknow',
             serviceRequired: `AI Turnkey Construction (${plan.totalBuiltupArea} sq.ft, ${plan.floorsCount} Floors)`,
             budget: `₹${(plan.estimatedCostMin / 100000).toFixed(0)}L - ₹${(plan.estimatedCostMax / 100000).toFixed(0)}L`,
             message: `Generated AI Blueprint with ${plan.rooms.length} rooms and full IS-456 BOQ material breakdown.`,
@@ -802,8 +811,8 @@ export const App: React.FC = () => {
         isOpen={isAdminOpen}
         onClose={() => {
           setIsAdminOpen(false);
-          if (window.location.hash.includes('admin') || window.location.hash.includes('secure-console')) {
-            window.location.hash = '';
+          if (isSecretAdminUrl()) {
+            window.history.replaceState({}, '', '/');
           }
         }}
         vendors={vendors}

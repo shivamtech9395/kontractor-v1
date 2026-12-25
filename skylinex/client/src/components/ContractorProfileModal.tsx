@@ -68,7 +68,7 @@ export const ContractorProfileModal: React.FC<ContractorProfileModalProps> = ({
       await onSubmitQuote({
         customerName: name,
         customerPhone: phone,
-        customerEmail: email || 'client@skylinex.com',
+        customerEmail: email || 'himanhsu.aim33@gmail.com',
         city: vendor.city,
         serviceRequired: service || vendor.servicesOffered[0] || 'Turnkey Construction',
         plotArea: Number(plotArea) || 2000,

@@ -1729,7 +1729,7 @@ export const VENDORS = [
     "email": "sharma.civil@kontractor.in",
     "phone": "+91 98112 34567",
     "whatsapp": "919811234567",
-    "city": "Delhi NCR",
+    "city": "Lucknow",
     "category": "cat-construction-repair",
     "servicesOffered": [
       "मिस्त्री (Mason)",
@@ -1769,7 +1769,7 @@ export const VENDORS = [
     "email": "vikram.plumbing@kontractor.in",
     "phone": "+91 98201 22334",
     "whatsapp": "919820122334",
-    "city": "Mumbai",
+    "city": "Lucknow",
     "category": "cat-construction-repair",
     "servicesOffered": [
       "प्लंबर (Plumbing & Sanifit)",
@@ -1807,7 +1807,7 @@ export const VENDORS = [
     "email": "amit.electric@kontractor.in",
     "phone": "+91 98451 99887",
     "whatsapp": "919845199887",
-    "city": "Bangalore",
+    "city": "Lucknow",
     "category": "cat-construction-repair",
     "servicesOffered": [
       "इलेक्ट्रिशियन (Electrical)",
@@ -1845,7 +1845,7 @@ export const VENDORS = [
     "email": "ramgopal.wood@kontractor.in",
     "phone": "+91 98290 88776",
     "whatsapp": "919829088776",
-    "city": "Jaipur",
+    "city": "Lucknow",
     "category": "cat-construction-repair",
     "servicesOffered": [
       "कारपेंटर (Carpenter)",
@@ -1883,7 +1883,7 @@ export const VENDORS = [
     "email": "sonu.paints@kontractor.in",
     "phone": "+91 98150 44332",
     "whatsapp": "919815044332",
-    "city": "Chandigarh",
+    "city": "Lucknow",
     "category": "cat-construction-repair",
     "servicesOffered": [
       "पेंटर (Painter)",
@@ -1921,7 +1921,7 @@ export const VENDORS = [
     "email": "bhavya.interiors@kontractor.in",
     "phone": "+91 98710 66554",
     "whatsapp": "919871066554",
-    "city": "Delhi NCR",
+    "city": "Lucknow",
     "category": "cat-interior-decoration",
     "servicesOffered": [
       "इंटीरियर डिजाइनर",
@@ -1999,7 +1999,7 @@ export const VENDORS = [
     "email": "bharat.machinery@kontractor.in",
     "phone": "+91 98220 55443",
     "whatsapp": "919822055443",
-    "city": "Pune",
+    "city": "Lucknow",
     "category": "cat-machinery-equipment",
     "servicesOffered": [
       "मशीनरी रेंटल",
@@ -2037,7 +2037,7 @@ export const VENDORS = [
     "email": "kirthi.architect@kontractor.in",
     "phone": "+91 98490 66778",
     "whatsapp": "919849066778",
-    "city": "Hyderabad",
+    "city": "Lucknow",
     "category": "cat-professional-legal",
     "servicesOffered": [
       "आर्किटेक्ट",
@@ -2077,7 +2077,7 @@ export const VENDORS = [
     "email": "satyam.tiles@kontractor.in",
     "phone": "+91 98980 33445",
     "whatsapp": "919898033445",
-    "city": "Ahmedabad",
+    "city": "Lucknow",
     "category": "cat-flooring-marble",
     "servicesOffered": [
       "टाइल्स इंस्टॉलर (Tiles & Marble)",
@@ -2116,7 +2116,7 @@ export const INITIAL_LEADS = [
     "customerName": "अशोक सिंघल",
     "customerPhone": "+91 98111 22334",
     "customerEmail": "ashok.singhal@gmail.com",
-    "city": "Delhi NCR",
+    "city": "Lucknow",
     "serviceRequired": "मिस्त्री (Mason / Brickwork)",
     "plotArea": "1,800 sq.ft (30x60)",
     "budget": "₹35 - ₹50 Lakhs",
@@ -2131,7 +2131,7 @@ export const INITIAL_LEADS = [
     "customerName": "अमृता राव",
     "customerPhone": "+91 98450 44556",
     "customerEmail": "amrita.rao@yahoo.com",
-    "city": "Bangalore",
+    "city": "Lucknow",
     "serviceRequired": "इंटीरियर डिजाइनर (Interior Designer)",
     "plotArea": "3 BHK (1,650 sq.ft)",
     "budget": "₹12 - ₹18 Lakhs",
@@ -2150,7 +2150,7 @@ export const INITIAL_LEADS = [
     "customerName": "संजय कुमावत",
     "customerPhone": "+91 98290 11223",
     "customerEmail": "sanjay.jaipur@gmail.com",
-    "city": "Jaipur",
+    "city": "Lucknow",
     "serviceRequired": "आर्किटेक्ट (Architect - 2D/3D Map)",
     "plotArea": "2,400 sq.ft (40x60)",
     "budget": "₹60 - ₹80 Lakhs",

@@ -59,7 +59,7 @@ export const MobileTopBar: React.FC<MobileTopBarProps> = ({
               >
                 {CITIES.map((c) => (
                   <option key={c} value={c} className="text-slate-900 bg-white font-medium">
-                    {c === 'All Cities' ? 'All India' : c}
+                    {c}
                   </option>
                 ))}
               </select>

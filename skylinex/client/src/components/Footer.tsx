@@ -1,7 +1,6 @@
 import React from 'react';
-import { Box, ShieldCheck, ArrowUp, Briefcase, UserPlus, Lock } from 'lucide-react';
+import { ShieldCheck, ArrowUp, Briefcase, UserPlus, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 import { Language } from '../types';
-import { translations } from '../i18n/translations';
 import { CITIES } from '../data/mockData';
 
 interface FooterProps {
@@ -10,19 +9,14 @@ interface FooterProps {
   onOpenAIPlanner: () => void;
   onOpenVendorPortal: () => void;
   onOpenVendorRegister: () => void;
-  onOpenAdmin?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
-  language,
   onOpen3DStudio,
   onOpenAIPlanner,
   onOpenVendorPortal,
   onOpenVendorRegister,
-  onOpenAdmin,
 }) => {
-  const t = translations[language];
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -89,6 +83,27 @@ export const Footer: React.FC<FooterProps> = ({
               India's premier construction & architectural tech marketplace. Connecting property developers, builders, and homeowners with credential-verified structural engineers, architects, and civil contractors.
             </p>
 
+            <div className="space-y-2 text-xs text-slate-300 pt-1">
+              <a
+                href="mailto:himanhsu.aim33@gmail.com"
+                className="flex items-center gap-2 hover:text-blue-400 transition-colors"
+              >
+                <Mail className="w-4 h-4 text-blue-400 shrink-0" />
+                <span>himanhsu.aim33@gmail.com</span>
+              </a>
+              <a
+                href="tel:+919307275080"
+                className="flex items-center gap-2 hover:text-teal-400 transition-colors"
+              >
+                <Phone className="w-4 h-4 text-teal-400 shrink-0" />
+                <span>+91 93072 75080</span>
+              </a>
+              <div className="flex items-center gap-2 text-slate-400">
+                <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>Lucknow, Uttar Pradesh</span>
+              </div>
+            </div>
+
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 pt-1">
               <ShieldCheck className="w-4 h-4 text-teal-400" />
               <span>IS-456 Structural Codes & Level 2 KYC Verified Standards</span>
@@ -145,34 +160,38 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
-          {/* Active Metro Hubs */}
+          {/* Active Hub */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Active Metro Hubs</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Active Service Hub</h4>
             <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-400">
-              {CITIES.filter(c => c !== 'All Cities').map(c => (
-                <span key={c} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-                  {c}
+              {CITIES.map(c => (
+                <span key={c} className="px-2.5 py-1 rounded-lg bg-blue-600/20 text-blue-300 border border-blue-500/30 font-semibold inline-flex items-center gap-1">
+                  <MapPin className="w-3 h-3" />
+                  <span>{c}</span>
                 </span>
               ))}
             </div>
+            <p className="text-[11px] text-slate-500">
+              Currently serving Lucknow. Expanding to more cities soon.
+            </p>
           </div>
 
         </div>
 
-        {/* Bottom Bar: Copyright & Verified Trust */}
+        {/* Bottom Bar: Copyright & Powered By */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <span>© 2026 Kontractor Technologies Pvt. Ltd. All rights reserved.</span>
-            {onOpenAdmin && (
-              <button
-                onClick={onOpenAdmin}
-                className="text-[11px] text-slate-500 hover:text-slate-300 flex items-center gap-1 transition-colors cursor-pointer px-2 py-0.5 rounded hover:bg-slate-800"
-                title="Executive Operations Console (Secure)"
-              >
-                <Lock className="w-3 h-3 text-slate-400" />
-                <span>Admin Login</span>
-              </button>
-            )}
+            <span className="hidden sm:inline text-slate-700">|</span>
+            <a
+              href="https://www.aetherovate.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 hover:text-blue-400 transition-colors inline-flex items-center gap-1 font-medium"
+            >
+              <span>Powered by <strong className="text-slate-200 hover:text-blue-400">Aetherovate Software Solutions</strong></span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
           </div>
 
           <div className="flex items-center gap-6">

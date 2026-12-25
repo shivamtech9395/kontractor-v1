@@ -332,7 +332,7 @@ export const ContractorDirectory: React.FC<ContractorDirectoryProps> = ({
             </p>
             <button
               onClick={() => {
-                onCityChange('All Cities');
+                onCityChange('Lucknow');
                 onCategoryFilterChange('all');
                 onSearchChange('');
                 setKycOnly(false);

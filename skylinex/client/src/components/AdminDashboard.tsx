@@ -144,7 +144,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [newVendorOwner, setNewVendorOwner] = useState<string>('');
   const [newVendorPhone, setNewVendorPhone] = useState<string>('');
   const [newVendorCategory, setNewVendorCategory] = useState<string>(CATEGORIES[0]?.id || 'cat-construction-repair');
-  const [newVendorCity, setNewVendorCity] = useState<string>('Gorakhpur');
+  const [newVendorCity, setNewVendorCity] = useState<string>('Lucknow');
   const [newVendorExp, setNewVendorExp] = useState<number>(8);
   const [newVendorRate, setNewVendorRate] = useState<string>('₹1,650 / sq.ft');
   const [newVendorAadhaar, setNewVendorAadhaar] = useState<string>('');
@@ -1445,7 +1445,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   type="text"
                   value={kycAddressInput}
                   onChange={(e) => setKycAddressInput(e.target.value)}
-                  placeholder="e.g. Plot 42, Transport Nagar, Gorakhpur"
+                  placeholder="e.g. Gomti Nagar Extension, Lucknow"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:border-blue-600 bg-slate-50"
                 />
               </div>
